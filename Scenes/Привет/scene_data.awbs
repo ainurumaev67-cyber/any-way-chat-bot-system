@@ -1,0 +1,7 @@
+# Сценарий-приветствие «Привет»: спрашивает имя и возвращает в меню /start.
+
+option trigger = "Привет"
+
+ask "Как тебя зовут?" -> name
+send "Привет, {name}!"
+goto "start" data { name: name }

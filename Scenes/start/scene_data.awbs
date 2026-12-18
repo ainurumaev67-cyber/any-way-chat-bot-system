@@ -1,0 +1,33 @@
+# Стартовый сценарий бота official test.
+# Папка называется start, а триггер задан через option — на Windows нельзя
+# создать папку с именем "/start".
+
+Use.ChatBot
+
+option name = "Меню"
+option trigger = "/start"
+
+lib_
+{
+    button("hello")_
+    {
+        name("Привет")
+        type(goto)
+        scene("Привет")
+    }
+    button("disk")_
+    {
+        name("Перейти")
+        type(opensite)
+        url("https://disk.yandex.ru/")
+    }
+}
+
+set visitor = user
+set last = data.name
+if last != "" {
+    send "Ты уже представлялся: {data.name}"
+}
+
+send "Привет, {visitor}! Это бот official test на движке AnyWay."
+send_file "assets/hello.txt" with button("hello"), button("disk")
